@@ -20,7 +20,11 @@ if (!app && h && H[h] && /^https:/.test(u)) {
   var a = document.getElementById("a");
   a.href = u; a.textContent = "Ouvrir dans l'app " + H[h];
   a.style.cssText = "display:inline-block;padding:18px 28px;border-radius:14px;background:#111;color:#fff;text-decoration:none;font-size:20px";
+  var via = q.get("via");
   if (q.get("tap")) document.getElementById("t").textContent = "";
+  else if (via === "click") setTimeout(function () { a.click(); }, 50);
+  else if (via === "meta") { var m2 = document.createElement("meta"); m2.httpEquiv = "refresh"; m2.content = "0;url=" + u; document.head.appendChild(m2); }
+  else if (via === "href") setTimeout(function () { location.href = u; }, 300);
   else location.replace(u);
 } else if (app) {
   document.getElementById("a").href = app;
