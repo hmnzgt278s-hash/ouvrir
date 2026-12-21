@@ -12,7 +12,17 @@ if (s === "winamax" && n.test(m || "")) {
   app = "wam://betting?target=match-" + m + (n.test(b || "") && n.test(o || "") ? "&b=" + b + "&o=" + o : "");
   web = "https://www.winamax.fr/paris-sportifs/match/" + m;
 }
-if (app) {
+// Betclic, Unibet, PMU : leur app s'ouvre sur l'adresse web du match (lien universel). ?u=<adresse>
+// [&tap=1 : bouton a toucher au lieu de l'ouverture automatique].
+var u = q.get("u"), H = {"www.betclic.fr": "Betclic", "www.unibet.fr": "Unibet", "www.pmu.fr": "PMU"};
+try { var h = u && new URL(u).hostname; } catch (e) { h = null; }
+if (!app && h && H[h] && /^https:/.test(u)) {
+  var a = document.getElementById("a");
+  a.href = u; a.textContent = "Ouvrir dans l'app " + H[h];
+  a.style.cssText = "display:inline-block;padding:18px 28px;border-radius:14px;background:#111;color:#fff;text-decoration:none;font-size:20px";
+  if (q.get("tap")) document.getElementById("t").textContent = "";
+  else location.replace(u);
+} else if (app) {
   document.getElementById("a").href = app;
   location.replace(app);
   setTimeout(function () { if (!document.hidden) location.replace(web); }, 2500);
