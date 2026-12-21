@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Ouverture…</title></head>
+<body style="font-family:-apple-system,sans-serif;text-align:center;padding-top:30vh">
+<p id="t">Ouverture de l'application…</p><p><a id="a" href="#">Ouvrir</a></p>
+<script>
+// Relais pour les alertes Telegram (qui refusent les liens d'app) : ?s=<site>&m=<numero du match>
+// [&b=<pari>&o=<cote> : ajoute le pari au coupon]. Sinon, page web du match.
+var q = new URLSearchParams(location.search), s = q.get("s") || (q.get("w") ? "winamax" : ""),
+    m = q.get("m") || q.get("w"), b = q.get("b"), o = q.get("o"), n = /^[0-9]+$/, app, web;
+if (s === "winamax" && n.test(m || "")) {
+  app = "wam://betting?target=match-" + m + (n.test(b || "") && n.test(o || "") ? "&b=" + b + "&o=" + o : "");
+  web = "https://www.winamax.fr/paris-sportifs/match/" + m;
+}
+if (app) {
+  document.getElementById("a").href = app;
+  location.replace(app);
+  setTimeout(function () { if (!document.hidden) location.replace(web); }, 2500);
+} else { document.getElementById("t").textContent = "Lien incomplet."; }
+</script></body></html>
